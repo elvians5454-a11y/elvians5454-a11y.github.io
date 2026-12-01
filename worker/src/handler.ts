@@ -1,4 +1,4 @@
-export const TUTOR_MODEL = '@cf/meta/llama-3.1-8b-instruct'
+export const TUTOR_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
 export const MAX_BODY_BYTES = 12_000
 export const RATE_LIMIT = 12
 export const RATE_WINDOW_MS = 10 * 60 * 1000
@@ -171,7 +171,7 @@ export async function handleTutorRequest(request: Request, env: TutorEnv, deps: 
       ],
       max_tokens: 900,
     })
-    modelText = result.response ?? ''
+    modelText = typeof result.response === 'string' ? result.response : ((result as any).choices?.[0]?.message?.content ?? (result.response ? JSON.stringify(result.response) : ''))
   } catch {
     return json(allowed, 502, { error: 'The tutor is unavailable.' })
   }
