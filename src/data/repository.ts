@@ -1,4 +1,4 @@
-import type { Attempt, Profile, ReviewCard, SkillModel, Snapshot } from '../model.ts'
+import type { Attempt, OpenRound, Profile, ReviewCard, SkillModel, Snapshot } from '../model.ts'
 import type { KeyValueStore } from './store.ts'
 
 export const SNAPSHOT_KEY = 'nimbo.snapshot.v1'
@@ -59,6 +59,34 @@ function isCard(value: unknown): value is ReviewCard {
   )
 }
 
+function isOpenRound(value: unknown): value is OpenRound {
+  if (!isRecord(value)) return false
+  return (
+    typeof value.subjectId === 'string' &&
+    typeof value.skillId === 'string' &&
+    typeof value.questionId === 'string' &&
+    Array.isArray(value.seenIds) &&
+    value.seenIds.every((id) => typeof id === 'string') &&
+    typeof value.completed === 'number' &&
+    typeof value.correctCount === 'number' &&
+    typeof value.openingMastery === 'number' &&
+    (value.status === 'asking' || value.status === 'feedback' || value.status === 'finished') &&
+    (value.nextQuestionId == null || typeof value.nextQuestionId === 'string') &&
+    (value.feedback == null || isRoundFeedback(value.feedback))
+  )
+}
+
+function isRoundFeedback(value: unknown): boolean {
+  if (!isRecord(value)) return false
+  return (
+    typeof value.correct === 'boolean' &&
+    typeof value.expected === 'number' &&
+    typeof value.pLearnBefore === 'number' &&
+    typeof value.pLearnAfter === 'number' &&
+    typeof value.responseTimeMs === 'number'
+  )
+}
+
 function isAttempt(value: unknown): value is Attempt {
   if (!isRecord(value)) return false
   return (
@@ -86,6 +114,7 @@ export function isSnapshot(value: unknown): value is Snapshot {
   if (!recordOf(value.ratings, (item): item is number => typeof item === 'number')) return false
   if (!recordOf(value.cards, isCard)) return false
   if (!Array.isArray(value.attempts) || !value.attempts.every(isAttempt)) return false
+  if (value.openRound != null && !isOpenRound(value.openRound)) return false
   return typeof value.updatedAt === 'number'
 }
 

@@ -7,7 +7,7 @@ import { Practice } from './screens/Practice.tsx'
 import { useLearner } from './state/context.ts'
 import { LearnerProvider } from './state/learner.tsx'
 import { Backdrop } from './ui/Backdrop.tsx'
-import { Footer, Topbar } from './ui/Chrome.tsx'
+import { ConnectionNote, Footer, Topbar } from './ui/Chrome.tsx'
 
 function Loading() {
   return (
@@ -75,6 +75,7 @@ function Shell() {
       <Backdrop />
       <div className="frame">
         <Topbar />
+        <ConnectionNote />
         <main id="main">
           <LessonBoundary>
           <Routes>

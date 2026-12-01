@@ -26,6 +26,20 @@ npm run preview
 - The engine keeps a Bayesian Knowledge Tracing mastery estimate per skill, an Elo-style ability and per-question difficulty, and an SM-2 review card. The next question is chosen so the expected chance of a correct answer sits near 70–85%. Fast answers move the ratings more than slow ones.
 - The dashboard shows mastery, a daily streak, accuracy for the last seven days, and a recommended next lesson.
 - Saves go to IndexedDB, with a localStorage mirror. Nothing leaves the device.
+- An open practice round is part of that save, so a refresh, a closed tab, or a dropped connection continues the same question.
+- From the dashboard, save a Nimbo file and open it on another phone or computer. There is still no account.
+
+## Keep learning offline, and on another device
+
+The production build registers a service worker. After one visit, the lessons open with no connection. A banner says when you are offline. Install Nimbo from the browser (or add it to the home screen) and it opens like an app.
+
+To move progress, use **Save a copy** on the dashboard. On a phone that can share files, that button opens the share sheet. On another device, choose **Bring in a file**. The file looks like this:
+
+```json
+{ "kind": "nimbo-learner", "exportedAt": 0, "snapshot": { "version": 1 } }
+```
+
+`snapshot` is the same object the app stores locally. Bringing a file in replaces the progress on that device.
 
 ## Add a subject
 

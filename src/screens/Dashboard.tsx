@@ -6,6 +6,7 @@ import { recommendNext } from '../engine/recommend.ts'
 import { initialSkill } from '../model.ts'
 import { useLearner } from '../state/context.ts'
 import { AccuracyChart } from '../ui/AccuracyChart.tsx'
+import { Carry } from '../ui/Carry.tsx'
 import { MasteryRing } from '../ui/MasteryRing.tsx'
 import { usePageTitle } from '../ui/usePageTitle.ts'
 
@@ -33,8 +34,24 @@ export function Dashboard() {
     ...subjects.filter((subject) => subject.id !== snapshot.profile.goalSubjectId),
   ]
 
+  const openRound =
+    snapshot.openRound?.status === 'asking' || snapshot.openRound?.status === 'feedback' ? snapshot.openRound : null
+  const openSkill = openRound ? findSkill(subjects, openRound.subjectId, openRound.skillId) : null
+
   return (
     <div className="dashboard">
+      {openRound && openSkill ? (
+        <section className="clay resume-card">
+          <p className="eyebrow">Still in progress</p>
+          <h2>
+            {openSkill.skill.title}, question {openRound.completed + 1} of 5
+          </h2>
+          <p className="lede">This round is saved here, online or off. Pick it up whenever you come back.</p>
+          <Link className="btn btn-primary" to={`/practice/${openRound.subjectId}/${openRound.skillId}`}>
+            Continue {openSkill.skill.title}
+          </Link>
+        </section>
+      ) : null}
       <section className="clay hero-card">
         <div>
           <p className="eyebrow">{greeting(now)}</p>
@@ -100,6 +117,7 @@ export function Dashboard() {
       ))}
 
       <AccuracyChart attempts={snapshot.attempts} now={now} />
+      <Carry />
 
       <div className="reset-row">
         {confirming ? (

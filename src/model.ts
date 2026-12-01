@@ -49,6 +49,29 @@ export type Attempt = {
   source: AttemptSource
 }
 
+export type RoundFeedback = {
+  correct: boolean
+  expected: number
+  pLearnBefore: number
+  pLearnAfter: number
+  responseTimeMs: number
+}
+
+/** An unfinished or just-finished practice round, so it can resume after a refresh or a closed tab. */
+export type OpenRound = {
+  subjectId: string
+  skillId: string
+  questionId: string
+  /** The question that comes after this one. Absent on older saves. */
+  nextQuestionId?: string | null
+  seenIds: string[]
+  completed: number
+  correctCount: number
+  openingMastery: number
+  status: 'asking' | 'feedback' | 'finished'
+  feedback?: RoundFeedback
+}
+
 export type Profile = {
   name: string
   goalSubjectId: string
@@ -67,6 +90,8 @@ export type Snapshot = {
   cards: Record<string, ReviewCard>
   attempts: Attempt[]
   updatedAt: number
+  /** Absent on saves from before rounds could resume. */
+  openRound?: OpenRound | null
 }
 
 export const TARGET_MIN = 0.7

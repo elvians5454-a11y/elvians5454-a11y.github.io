@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { catalog, findSkill } from '../content/catalog.ts'
 import { masteryWord } from '../engine/copy.ts'
 import { initialSkill, PRACTICE_SIZE } from '../model.ts'
@@ -7,7 +7,8 @@ import { usePageTitle } from '../ui/usePageTitle.ts'
 
 export function Lesson() {
   const { subjectId = '', skillId = '' } = useParams()
-  const { snapshot } = useLearner()
+  const { snapshot, saveSnapshot } = useLearner()
+  const navigate = useNavigate()
   const found = findSkill(catalog(), subjectId, skillId)
   usePageTitle(found ? `${found.skill.title} · Nimbo` : 'Lesson · Nimbo')
   if (!found || !snapshot) {
@@ -24,6 +25,9 @@ export function Lesson() {
 
   const { subject, skill } = found
   const model = snapshot.skills[skill.id] ?? initialSkill(skill.id)
+  const openHere = snapshot.openRound?.skillId === skill.id && snapshot.openRound.subjectId === subject.id
+  const asking = openHere && (snapshot.openRound?.status === 'asking' || snapshot.openRound?.status === 'feedback')
+  const finishedHere = openHere && snapshot.openRound?.status === 'finished'
 
   return (
     <article className="lesson">
@@ -57,9 +61,27 @@ export function Lesson() {
           Nimbo aims for ones you should get right about 7 or 8 times out of 10. Answer quickly when you know it —
           speed changes what comes next.
         </p>
-        <Link className="btn btn-primary" to={`/practice/${subject.id}/${skill.id}`}>
-          Start practice
-        </Link>
+        {asking ? (
+          <Link className="btn btn-primary" to={`/practice/${subject.id}/${skill.id}`}>
+            Continue practice
+          </Link>
+        ) : (
+          <button
+            className="btn btn-primary"
+            type="button"
+            onClick={() => {
+              if (!finishedHere) {
+                navigate(`/practice/${subject.id}/${skill.id}`)
+                return
+              }
+              void saveSnapshot({ ...snapshot, openRound: null, updatedAt: Date.now() }).then(() => {
+                navigate(`/practice/${subject.id}/${skill.id}`)
+              })
+            }}
+          >
+            {finishedHere ? 'Practice again' : 'Start practice'}
+          </button>
+        )}
       </section>
     </article>
   )

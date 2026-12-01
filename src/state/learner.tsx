@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createRepository } from '../data/repository.ts'
 import { createBrowserStore } from '../data/store.ts'
 import type { Snapshot } from '../model.ts'
@@ -29,10 +29,16 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
     }
   }, [repository])
 
+  const writes = useRef(Promise.resolve())
   const saveSnapshot = useCallback(
     async (next: Snapshot) => {
       setSnapshot(next)
-      await repository.save(next)
+      const job = writes.current.then(() => repository.save(next))
+      writes.current = job.then(
+        () => undefined,
+        () => undefined,
+      )
+      await job
     },
     [repository],
   )
