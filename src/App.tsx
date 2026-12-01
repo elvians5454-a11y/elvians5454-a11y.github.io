@@ -4,6 +4,7 @@ import { Dashboard } from './screens/Dashboard.tsx'
 import { Lesson } from './screens/Lesson.tsx'
 import { Onboarding } from './screens/Onboarding.tsx'
 import { Practice } from './screens/Practice.tsx'
+import { Tutor } from './screens/Tutor.tsx'
 import { useLearner } from './state/context.ts'
 import { LearnerProvider } from './state/learner.tsx'
 import { Backdrop } from './ui/Backdrop.tsx'
@@ -84,6 +85,7 @@ function Shell() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/lesson/:subjectId/:skillId" element={<Lesson />} />
               <Route path="/practice/:subjectId/:skillId" element={<Practice />} />
+              <Route path="/tutor" element={<Tutor />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { catalog, findSkill } from '../content/catalog.ts'
+import { findSkill, withCustom } from '../content/catalog.ts'
 import { isCorrect, toRef } from '../content/response.ts'
 import type { Question } from '../content/types.ts'
 import { nextStepCopy } from '../engine/copy.ts'
@@ -26,7 +26,7 @@ type Checked = {
 export function Practice() {
   const { subjectId = '', skillId = '' } = useParams()
   const { snapshot, saveSnapshot } = useLearner()
-  const found = findSkill(catalog(), subjectId, skillId)
+  const found = findSkill(withCustom(snapshot?.customSubjects), subjectId, skillId)
   const [generation, setGeneration] = useState(0)
   usePageTitle(found ? `Practice ${found.skill.title} · Nimbo` : 'Practice · Nimbo')
   if (!found || !snapshot) {

@@ -9,10 +9,17 @@ export function Topbar() {
   const { snapshot } = useLearner()
   return (
     <header className="topbar">
-      <Link to="/" className="brand">
-        <Logo />
-        <span>Nimbo</span>
-      </Link>
+      <div className="brand-row">
+        <Link to="/" className="brand">
+          <Logo />
+          <span>Nimbo</span>
+        </Link>
+        {snapshot ? (
+          <Link to="/tutor" className="top-link">
+            Tutor
+          </Link>
+        ) : null}
+      </div>
       {snapshot && snapshot.profile.streak > 0 ? (
         <p className="streak-pill">
           <Flame />

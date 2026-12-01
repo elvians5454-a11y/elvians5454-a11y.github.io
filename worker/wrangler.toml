@@ -1,0 +1,8 @@
+name = "nimbo-tutor"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Workers AI free tier. The model name is chosen in src/handler.ts.
+# No API tokens or secrets belong in this file.
+[ai]
+binding = "AI"

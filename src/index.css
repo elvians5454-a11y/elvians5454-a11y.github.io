@@ -155,6 +155,7 @@ main { flex: 1; }
   margin-bottom: 22px;
 }
 
+.brand-row { display: flex; align-items: center; gap: 16px; }
 .brand {
   display: flex;
   align-items: center;
@@ -163,6 +164,7 @@ main { flex: 1; }
   color: var(--ink);
   font-size: 1.45rem;
 }
+.top-link { font-weight: 800; text-decoration: none; }
 
 .streak-pill {
   display: inline-flex;
@@ -501,6 +503,17 @@ label.btn { cursor: pointer; }
 .text-button { background: none; border: 0; color: var(--ink-soft); font-weight: 800; text-decoration: underline; padding: 8px 0; }
 .confirm-reset { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .confirm-reset p { flex-basis: 100%; }
+
+.tutor { display: grid; gap: 14px; }
+.tutor-hero { display: flex; gap: 16px; align-items: center; padding: 22px; }
+.tutor-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.chat-log { display: grid; gap: 10px; padding: 16px; min-height: 180px; }
+.bubble { max-width: min(100%, 460px); padding: 12px 14px; border-radius: 20px; }
+.bubble p { white-space: pre-wrap; }
+.bubble.mine { margin-left: auto; background: linear-gradient(180deg, #7b6bff, #4d3ed4); color: white; }
+.tutor-bubble { background: linear-gradient(180deg, #f3fff9, #e7fff4); }
+.bubble-kicker { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0d6b4c; margin-bottom: 4px; }
+.chat-form { display: grid; gap: 10px; }
 
 .site-footer {
   margin-top: 28px;

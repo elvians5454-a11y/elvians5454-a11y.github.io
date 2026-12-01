@@ -1,4 +1,5 @@
-import type { Attempt, OpenRound, Profile, ReviewCard, SkillModel, Snapshot } from '../model.ts'
+import { validateSubject } from '../content/validate.ts'
+import type { Attempt, OpenRound, Profile, ReviewCard, SkillModel, Snapshot, TutorMessage, TutorProfile } from '../model.ts'
 import type { KeyValueStore } from './store.ts'
 
 export const SNAPSHOT_KEY = 'nimbo.snapshot.v1'
@@ -87,6 +88,38 @@ function isRoundFeedback(value: unknown): boolean {
   )
 }
 
+function isStringList(value: unknown, max: number, itemMax: number): value is string[] {
+  return Array.isArray(value) && value.length <= max && value.every((item) => typeof item === 'string' && item.length <= itemMax)
+}
+
+function isTutorProfile(value: unknown): value is TutorProfile {
+  if (!isRecord(value) || value.version !== 1) return false
+  const level = value.level
+  return (
+    (level === 'starting' || level === 'growing' || level === 'steady' || level === 'strong') &&
+    isStringList(value.strengths, 8, 80) &&
+    isStringList(value.weakSkills, 8, 80) &&
+    isStringList(value.misconceptions, 8, 140) &&
+    isStringList(value.preferences, 8, 80) &&
+    Array.isArray(value.recentSessions) &&
+    value.recentSessions.length <= 8 &&
+    value.recentSessions.every(
+      (item) => isRecord(item) && typeof item.at === 'number' && typeof item.summary === 'string' && item.summary.length <= 240,
+    ) &&
+    typeof value.updatedAt === 'number'
+  )
+}
+
+function isTutorMessage(value: unknown): value is TutorMessage {
+  if (!isRecord(value)) return false
+  return (
+    (value.role === 'learner' || value.role === 'tutor') &&
+    typeof value.text === 'string' &&
+    value.text.length <= 2000 &&
+    typeof value.at === 'number'
+  )
+}
+
 function isAttempt(value: unknown): value is Attempt {
   if (!isRecord(value)) return false
   return (
@@ -115,6 +148,14 @@ export function isSnapshot(value: unknown): value is Snapshot {
   if (!recordOf(value.cards, isCard)) return false
   if (!Array.isArray(value.attempts) || !value.attempts.every(isAttempt)) return false
   if (value.openRound != null && !isOpenRound(value.openRound)) return false
+  if (value.tutorProfile != null && !isTutorProfile(value.tutorProfile)) return false
+  if (value.tutorMessages != null && (!Array.isArray(value.tutorMessages) || value.tutorMessages.length > 40 || !value.tutorMessages.every(isTutorMessage))) {
+    return false
+  }
+  if (value.customSubjects != null) {
+    if (!Array.isArray(value.customSubjects) || value.customSubjects.length > 12) return false
+    if (value.customSubjects.some((item) => validateSubject(item).length > 0)) return false
+  }
   return typeof value.updatedAt === 'number'
 }
 

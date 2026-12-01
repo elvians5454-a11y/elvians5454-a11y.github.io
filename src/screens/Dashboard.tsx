@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { allSkillPointers, catalog, findSkill } from '../content/catalog.ts'
+import { allSkillPointers, findSkill, withCustom } from '../content/catalog.ts'
 import { greeting, masteryWord } from '../engine/copy.ts'
 import { recommendNext } from '../engine/recommend.ts'
 import { initialSkill } from '../model.ts'
@@ -14,7 +14,7 @@ export function Dashboard() {
   const { snapshot, reset } = useLearner()
   const [confirming, setConfirming] = useState(false)
   const [now] = useState(() => Date.now())
-  const subjects = catalog()
+  const subjects = withCustom(snapshot?.customSubjects)
   usePageTitle(snapshot ? `${snapshot.profile.name} · Nimbo` : 'Nimbo')
   if (!snapshot) return null
 

@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { catalog, findSkill } from '../content/catalog.ts'
+import { findSkill, withCustom } from '../content/catalog.ts'
 import { masteryWord } from '../engine/copy.ts'
 import { initialSkill, PRACTICE_SIZE } from '../model.ts'
 import { useLearner } from '../state/context.ts'
@@ -9,7 +9,7 @@ export function Lesson() {
   const { subjectId = '', skillId = '' } = useParams()
   const { snapshot, saveSnapshot } = useLearner()
   const navigate = useNavigate()
-  const found = findSkill(catalog(), subjectId, skillId)
+  const found = findSkill(withCustom(snapshot?.customSubjects), subjectId, skillId)
   usePageTitle(found ? `${found.skill.title} · Nimbo` : 'Lesson · Nimbo')
   if (!found || !snapshot) {
     return (

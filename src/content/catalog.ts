@@ -40,6 +40,21 @@ export function catalog(): Subject[] {
   return cached
 }
 
+export function withCustom(custom: unknown[] | undefined): Subject[] {
+  const base = catalog()
+  if (!custom?.length) return base
+  const taken = new Set(base.map((subject) => subject.id))
+  const extra: Subject[] = []
+  for (const item of custom) {
+    if (validateSubject(item).length > 0) continue
+    const subject = item as Subject
+    if (taken.has(subject.id)) continue
+    taken.add(subject.id)
+    extra.push(subject)
+  }
+  return [...base, ...extra].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+}
+
 export function findSubject(subjects: Subject[], subjectId: string): Subject | undefined {
   return subjects.find((subject) => subject.id === subjectId)
 }

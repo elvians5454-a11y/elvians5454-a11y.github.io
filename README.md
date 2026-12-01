@@ -153,6 +153,12 @@ Keep the publishable key out of git. Turn on row level security before anyone bu
 
 The production build emits `sw.js`, which precaches the app shell, fonts, and icons. After one online visit, a refresh works offline. Lessons are bundled, so practice does not need a connection either.
 
+## Nimbo AI tutor
+
+The tutor chat is at `/tutor`. It sends the learner profile with each request and stores the updated profile on this device. Set `VITE_TUTOR_URL` to the deployed Worker (see `.env.example`). The placeholder `https://nimbo-tutor.example.workers.dev` is not a live service. If that URL is unreachable, or the browser is offline, lessons still work and the tutor explains that it cannot connect.
+
+The Worker lives in `worker/`. `worker/wrangler.toml` binds Workers AI as `AI` and does not contain a token. The model is `@cf/meta/llama-3.1-8b-instruct`. Deploy it separately with `npx wrangler deploy` from `worker/`.
+
 ## Contact
 
 Questions about Nimbo: [info@elvians.fi](mailto:info@elvians.fi).

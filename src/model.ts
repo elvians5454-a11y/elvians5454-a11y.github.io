@@ -92,6 +92,29 @@ export type Snapshot = {
   updatedAt: number
   /** Absent on saves from before rounds could resume. */
   openRound?: OpenRound | null
+  tutorProfile?: TutorProfile | null
+  tutorMessages?: TutorMessage[]
+  /** Extra lessons written by the tutor. Validated before they are saved. */
+  customSubjects?: unknown[]
+}
+
+export type TutorLevel = 'starting' | 'growing' | 'steady' | 'strong'
+
+export type TutorProfile = {
+  version: 1
+  level: TutorLevel
+  strengths: string[]
+  weakSkills: string[]
+  misconceptions: string[]
+  preferences: string[]
+  recentSessions: { at: number; summary: string }[]
+  updatedAt: number
+}
+
+export type TutorMessage = {
+  role: 'learner' | 'tutor'
+  text: string
+  at: number
 }
 
 export const TARGET_MIN = 0.7
