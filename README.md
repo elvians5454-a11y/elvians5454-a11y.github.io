@@ -19,6 +19,19 @@ npm run preview
 
 `preview` serves the production build, including the service worker, on the same port. Install it from the browser once that build is running. The dev server does not register a service worker, so refresh stays predictable while you edit.
 
+## Publish
+
+GitHub Pages can host the production build for free. The workflow in `.github/workflows/pages.yml` builds `dist` and publishes it. The site has to be served from the domain root, because the service worker and manifest use root paths. Name the public repository `repentjnr21-sudo.github.io`. The address is then `https://repentjnr21-sudo.github.io/`.
+
+Publishing needs a signed-in GitHub account. From a checkout of this project, as `repentjnr21-sudo`:
+
+```bash
+gh auth login
+gh repo create repentjnr21-sudo.github.io --public --source=. --remote=pages --push
+```
+
+Then on GitHub: Settings → Pages → Build and deployment → Source: GitHub Actions. The workflow runs on that push. When it is green, open `https://repentjnr21-sudo.github.io/`. Do not add a README when creating the repository, or the first push can be rejected.
+
 ## What the first version does
 
 - Onboarding asks for a name, a goal subject, and six placement questions.
