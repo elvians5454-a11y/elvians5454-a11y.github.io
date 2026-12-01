@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nimbo">
+  <rect width="64" height="64" rx="16" fill="#efe9ff"/>
+  <circle cx="44" cy="24" r="9" fill="#ffb089"/>
+  <circle cx="24" cy="34" r="11" fill="#8d82f4"/>
+  <circle cx="36" cy="30" r="12" fill="#5ed8a8"/>
+  <circle cx="46" cy="38" r="8" fill="#9a90f6"/>
+  <ellipse cx="34" cy="40" rx="16" ry="11" fill="#7d72f2"/>
+  <ellipse cx="28" cy="32" rx="5" ry="3" fill="#ffffff" opacity="0.9"/>
+</svg>

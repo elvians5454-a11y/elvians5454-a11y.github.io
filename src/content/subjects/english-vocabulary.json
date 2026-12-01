@@ -1,0 +1,247 @@
+{
+  "id": "english-vocabulary",
+  "title": "English vocabulary",
+  "tagline": "Words, word parts, and clues in a sentence.",
+  "blurb": "Grow a usable word bank: close meanings, common prefixes, and how context gives a word away.",
+  "hue": "#ff7a59",
+  "order": 2,
+  "skills": [
+    {
+      "id": "eng-syn",
+      "title": "Synonyms",
+      "summary": "Words that mean almost the same thing.",
+      "lesson": {
+        "title": "A nearby meaning",
+        "ideas": [
+          "A synonym is a word with nearly the same meaning. Happy and joyful are synonyms.",
+          "They are not always a perfect swap. Tiny is stronger than small, but they are close.",
+          "When you read a new word, ask which familiar word it sits next to."
+        ],
+        "example": {
+          "prompt": "The path was difficult.",
+          "walkthrough": "Difficult sits near hard and challenging. In this sentence, challenging keeps the meaning."
+        }
+      },
+      "questions": [
+        {
+          "id": "eng-syn-1",
+          "type": "choice",
+          "prompt": "Which word is closest to happy?",
+          "choices": ["sleepy", "joyful", "angry", "late"],
+          "answer": 1,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "Joyful means feeling great happiness."
+        },
+        {
+          "id": "eng-syn-2",
+          "type": "choice",
+          "prompt": "Which word is closest to begin?",
+          "choices": ["finish", "start", "hide", "carry"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 10,
+          "explanation": "To begin is to start."
+        },
+        {
+          "id": "eng-syn-3",
+          "type": "choice",
+          "prompt": "Which word is closest to tiny?",
+          "choices": ["huge", "quick", "minute", "loud"],
+          "answer": 2,
+          "difficulty": 3,
+          "expectedSeconds": 14,
+          "explanation": "Minute, said MY-noot, means very small. Tiny and minute are synonyms."
+        },
+        {
+          "id": "eng-syn-4",
+          "type": "choice",
+          "prompt": "Which word is closest to brave?",
+          "choices": ["timid", "curious", "courageous", "quiet"],
+          "answer": 2,
+          "difficulty": 3,
+          "expectedSeconds": 12,
+          "explanation": "Courageous means ready to face something frightening, just as brave does."
+        },
+        {
+          "id": "eng-syn-5",
+          "type": "choice",
+          "prompt": "Which word is closest to difficult?",
+          "choices": ["simple", "challenging", "shiny", "empty"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "Challenging describes something that is hard to do."
+        },
+        {
+          "id": "eng-syn-6",
+          "type": "choice",
+          "prompt": "Which word is closest to ancient?",
+          "choices": ["modern", "very old", "fragile", "narrow"],
+          "answer": 1,
+          "difficulty": 4,
+          "expectedSeconds": 12,
+          "explanation": "Ancient means very old, from a long time ago."
+        }
+      ]
+    },
+    {
+      "id": "eng-prefix",
+      "title": "Prefixes",
+      "summary": "The small beginning that changes a word.",
+      "lesson": {
+        "title": "Read the beginning",
+        "ideas": [
+          "A prefix is a part added to the start of a word. It changes the meaning.",
+          "un- often means not. re- often means again. pre- often means before.",
+          "mis- often means wrongly, tri- means three, and sub- often means under."
+        ],
+        "example": {
+          "prompt": "rewrite",
+          "walkthrough": "The prefix re- means again. Rewrite means to write it again."
+        }
+      },
+      "questions": [
+        {
+          "id": "eng-prefix-1",
+          "type": "choice",
+          "prompt": "In unhappy, what does un- mean?",
+          "choices": ["again", "not", "before", "under"],
+          "answer": 1,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "Unhappy means not happy. The prefix un- means not."
+        },
+        {
+          "id": "eng-prefix-2",
+          "type": "choice",
+          "prompt": "In rewrite, what does re- mean?",
+          "choices": ["not", "under", "again", "three"],
+          "answer": 2,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "Rewrite means to write again. The prefix re- means again."
+        },
+        {
+          "id": "eng-prefix-3",
+          "type": "choice",
+          "prompt": "In preview, what does pre- mean?",
+          "choices": ["before", "wrongly", "not", "after"],
+          "answer": 0,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "A preview is a look before the main event. Pre- means before."
+        },
+        {
+          "id": "eng-prefix-4",
+          "type": "choice",
+          "prompt": "Which word means to read wrongly?",
+          "choices": ["reread", "preread", "misread", "unread"],
+          "answer": 2,
+          "difficulty": 3,
+          "expectedSeconds": 14,
+          "explanation": "Mis- means wrongly, so misread means to read something incorrectly."
+        },
+        {
+          "id": "eng-prefix-5",
+          "type": "choice",
+          "prompt": "What does tri- mean in triangle?",
+          "choices": ["under", "three", "again", "not"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 10,
+          "explanation": "A triangle has three angles. Tri- means three."
+        },
+        {
+          "id": "eng-prefix-6",
+          "type": "choice",
+          "prompt": "A submarine travels where?",
+          "choices": ["above the clouds", "under the water", "across a desert", "inside a tree"],
+          "answer": 1,
+          "difficulty": 4,
+          "expectedSeconds": 12,
+          "explanation": "Sub- means under, and marine refers to the sea. A submarine travels under the water."
+        }
+      ]
+    },
+    {
+      "id": "eng-context",
+      "title": "Words in context",
+      "summary": "Use the sentence around a word to find its meaning.",
+      "lesson": {
+        "title": "Let the sentence help",
+        "ideas": [
+          "The words around an unfamiliar word are context clues.",
+          "Look for a hint: a contrast, an example, or a cause that shows what the word is doing.",
+          "Swap in a meaning you know. If the sentence still works, you are close."
+        ],
+        "example": {
+          "prompt": "The arid trail had no water for miles.",
+          "walkthrough": "No water is the clue. Arid means very dry."
+        }
+      },
+      "questions": [
+        {
+          "id": "eng-context-1",
+          "type": "choice",
+          "prompt": "The arid trail had no water for miles. What does arid mean?",
+          "choices": ["crowded", "dry", "frozen", "short"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 14,
+          "explanation": "A trail with no water is dry. Arid means very dry."
+        },
+        {
+          "id": "eng-context-2",
+          "type": "choice",
+          "prompt": "She was reluctant to jump, so she waited at the edge. What does reluctant mean?",
+          "choices": ["eager", "unwilling", "tired of swimming", "already finished"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 14,
+          "explanation": "Waiting instead of jumping shows she was unwilling."
+        },
+        {
+          "id": "eng-context-3",
+          "type": "choice",
+          "prompt": "The luminous moon lit the whole path. What does luminous mean?",
+          "choices": ["silent", "giving light", "very far", "broken"],
+          "answer": 1,
+          "difficulty": 3,
+          "expectedSeconds": 14,
+          "explanation": "It lit the path, so luminous means giving off light."
+        },
+        {
+          "id": "eng-context-4",
+          "type": "choice",
+          "prompt": "Food was scarce after the storm, and the shelves were nearly empty. What does scarce mean?",
+          "choices": ["hard to find", "freshly cooked", "too salty", "shared equally"],
+          "answer": 0,
+          "difficulty": 3,
+          "expectedSeconds": 16,
+          "explanation": "Nearly empty shelves mean there was not much food. Scarce means hard to find."
+        },
+        {
+          "id": "eng-context-5",
+          "type": "choice",
+          "prompt": "The fragile vase cracked when it was barely touched. What does fragile mean?",
+          "choices": ["brightly painted", "easily broken", "full of water", "very old"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "It cracked from a light touch, so fragile means easily broken."
+        },
+        {
+          "id": "eng-context-6",
+          "type": "choice",
+          "prompt": "They reached the summit, the highest point of the hill. What does summit mean?",
+          "choices": ["a cave", "the top", "a river", "the starting line"],
+          "answer": 1,
+          "difficulty": 4,
+          "expectedSeconds": 14,
+          "explanation": "The sentence says it is the highest point. Summit means the top."
+        }
+      ]
+    }
+  ]
+}

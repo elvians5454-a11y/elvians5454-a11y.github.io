@@ -1,0 +1,246 @@
+{
+  "id": "science-basics",
+  "title": "Science basics",
+  "tagline": "Matter, the solar system, and living things.",
+  "blurb": "A first map of science: how stuff changes state, what orbits the Sun, and what it means to be alive.",
+  "hue": "#12a37a",
+  "order": 3,
+  "skills": [
+    {
+      "id": "sci-matter",
+      "title": "States of matter",
+      "summary": "Solids, liquids, gases, and the changes between them.",
+      "lesson": {
+        "title": "Solid, liquid, gas",
+        "ideas": [
+          "A solid keeps its shape. A liquid takes the shape of its container. A gas spreads out to fill the space.",
+          "Melting turns a solid into a liquid. Freezing turns a liquid into a solid.",
+          "Evaporation turns a liquid into a gas. Condensation turns a gas into a liquid, like droplets on a cold window."
+        ],
+        "example": {
+          "prompt": "An ice cube left on a plate",
+          "walkthrough": "The ice is a solid. As it melts it becomes liquid water. If that water later dries away, it has evaporated into a gas."
+        }
+      },
+      "questions": [
+        {
+          "id": "sci-matter-1",
+          "type": "choice",
+          "prompt": "Which is a solid?",
+          "choices": ["steam", "juice", "an ice cube", "air"],
+          "answer": 2,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "An ice cube keeps its shape, so it is a solid."
+        },
+        {
+          "id": "sci-matter-2",
+          "type": "choice",
+          "prompt": "Juice poured into a glass is mostly a…",
+          "choices": ["solid", "liquid", "gas", "rock"],
+          "answer": 1,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "Juice flows and takes the shape of the glass, so it is a liquid."
+        },
+        {
+          "id": "sci-matter-3",
+          "type": "choice",
+          "prompt": "Steam rising from a kettle is a…",
+          "choices": ["solid", "liquid", "gas", "metal"],
+          "answer": 2,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "Steam is water as a gas. It spreads into the air."
+        },
+        {
+          "id": "sci-matter-4",
+          "type": "choice",
+          "prompt": "Melting changes a material from…",
+          "choices": ["gas to liquid", "solid to liquid", "liquid to solid", "solid to gas"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "Melting is the change from solid to liquid, like ice becoming water."
+        },
+        {
+          "id": "sci-matter-5",
+          "type": "choice",
+          "prompt": "Which one keeps its own shape on a table?",
+          "choices": ["milk", "a wooden block", "steam", "rain"],
+          "answer": 1,
+          "difficulty": 3,
+          "expectedSeconds": 12,
+          "explanation": "A wooden block is a solid, so it keeps its shape. The others flow or spread."
+        },
+        {
+          "id": "sci-matter-6",
+          "type": "choice",
+          "prompt": "Drops appear on a cold window when warm moist air cools. That change is…",
+          "choices": ["melting", "condensation", "freezing only", "breaking"],
+          "answer": 1,
+          "difficulty": 4,
+          "expectedSeconds": 16,
+          "explanation": "Water vapour, a gas, turns into liquid drops. That change is condensation."
+        }
+      ]
+    },
+    {
+      "id": "sci-space",
+      "title": "The solar system",
+      "summary": "The Sun, the planets, and the Moon.",
+      "lesson": {
+        "title": "What orbits what",
+        "ideas": [
+          "The Sun is a star at the centre of the solar system. Earth is one planet that orbits it.",
+          "There are eight planets. Mercury is closest to the Sun. Jupiter is a gas giant.",
+          "The Moon orbits Earth. Earth orbits the Sun."
+        ],
+        "example": {
+          "prompt": "A year on Earth",
+          "walkthrough": "Earth travels once around the Sun in about 365 days. That trip is one orbit, and it is why we have a year."
+        }
+      },
+      "questions": [
+        {
+          "id": "sci-space-1",
+          "type": "choice",
+          "prompt": "Which planet do we live on?",
+          "choices": ["Mars", "Earth", "Venus", "Jupiter"],
+          "answer": 1,
+          "difficulty": 1,
+          "expectedSeconds": 8,
+          "explanation": "People live on Earth."
+        },
+        {
+          "id": "sci-space-2",
+          "type": "choice",
+          "prompt": "What is at the centre of our solar system?",
+          "choices": ["the Moon", "Earth", "the Sun", "Jupiter"],
+          "answer": 2,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "The Sun, a star, sits at the centre. Planets orbit it."
+        },
+        {
+          "id": "sci-space-3",
+          "type": "choice",
+          "prompt": "What does the Moon orbit?",
+          "choices": ["the Sun only", "Earth", "Jupiter", "a comet"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "The Moon orbits Earth, while Earth orbits the Sun."
+        },
+        {
+          "id": "sci-space-4",
+          "type": "numeric",
+          "prompt": "How many planets are in the solar system?",
+          "answer": 8,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "There are eight: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune."
+        },
+        {
+          "id": "sci-space-5",
+          "type": "choice",
+          "prompt": "Which of these is a gas giant?",
+          "choices": ["Mercury", "Mars", "Jupiter", "the Moon"],
+          "answer": 2,
+          "difficulty": 3,
+          "expectedSeconds": 12,
+          "explanation": "Jupiter is a huge planet made mostly of gas. Mercury and Mars are rocky, and the Moon is not a planet."
+        },
+        {
+          "id": "sci-space-6",
+          "type": "choice",
+          "prompt": "Which planet is closest to the Sun?",
+          "choices": ["Earth", "Mars", "Neptune", "Mercury"],
+          "answer": 3,
+          "difficulty": 4,
+          "expectedSeconds": 12,
+          "explanation": "Mercury is the first planet from the Sun."
+        }
+      ]
+    },
+    {
+      "id": "sci-life",
+      "title": "Living things",
+      "summary": "What is alive, and what living things need.",
+      "lesson": {
+        "title": "Alive, and what it needs",
+        "ideas": [
+          "Living things grow, use energy, and make more of their own kind. A rock does none of these.",
+          "Animals need food, water, and air. Plants make their own food using sunlight, in a process called photosynthesis.",
+          "A habitat is the kind of place a living thing is suited to. A fish's habitat is water."
+        ],
+        "example": {
+          "prompt": "A seed in damp soil",
+          "walkthrough": "A seed is alive. With water and warmth it can sprout, and the young plant uses sunlight to make food."
+        }
+      },
+      "questions": [
+        {
+          "id": "sci-life-1",
+          "type": "choice",
+          "prompt": "Which one is living?",
+          "choices": ["a rock", "a tree", "a coin", "a cloud"],
+          "answer": 1,
+          "difficulty": 1,
+          "expectedSeconds": 8,
+          "explanation": "A tree grows and is alive. Rocks, coins, and clouds are not living things."
+        },
+        {
+          "id": "sci-life-2",
+          "type": "choice",
+          "prompt": "Where is a fish's habitat?",
+          "choices": ["a desert dune", "water", "the open sky", "inside a freezer"],
+          "answer": 1,
+          "difficulty": 1,
+          "expectedSeconds": 8,
+          "explanation": "Fish are suited to water. That is their habitat."
+        },
+        {
+          "id": "sci-life-3",
+          "type": "choice",
+          "prompt": "What can a seed grow into?",
+          "choices": ["a rock", "a plant", "a cloud", "a metal"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 10,
+          "explanation": "A seed can sprout and grow into a plant."
+        },
+        {
+          "id": "sci-life-4",
+          "type": "choice",
+          "prompt": "Plants make food using sunlight. What is that process called?",
+          "choices": ["condensation", "photosynthesis", "gravity", "melting"],
+          "answer": 1,
+          "difficulty": 3,
+          "expectedSeconds": 14,
+          "explanation": "Photosynthesis is how plants use sunlight to make food."
+        },
+        {
+          "id": "sci-life-5",
+          "type": "choice",
+          "prompt": "Which animal is a mammal?",
+          "choices": ["a goldfish", "a whale", "a butterfly", "a shark"],
+          "answer": 1,
+          "difficulty": 3,
+          "expectedSeconds": 14,
+          "explanation": "A whale breathes air and feeds milk to its young, so it is a mammal. Sharks and goldfish are fish."
+        },
+        {
+          "id": "sci-life-6",
+          "type": "choice",
+          "prompt": "Which set do animals need to stay alive?",
+          "choices": ["food, water, and air", "coins, paper, and glue", "rocks, sand, and glass", "shadows only"],
+          "answer": 0,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "Animals need food, water, and air. The other lists are not needs of a living animal."
+        }
+      ]
+    }
+  ]
+}

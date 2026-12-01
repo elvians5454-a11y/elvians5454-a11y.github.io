@@ -1,0 +1,307 @@
+{
+  "id": "math-basics",
+  "title": "Math basics",
+  "tagline": "Sums, differences, and what a digit is worth.",
+  "blurb": "Build a steady feel for whole numbers: add, subtract, multiply, and read place value.",
+  "hue": "#5b6cff",
+  "order": 1,
+  "skills": [
+    {
+      "id": "math-add",
+      "title": "Addition",
+      "summary": "Join groups and carry a ten when the ones run over.",
+      "lesson": {
+        "title": "Add from the ones",
+        "ideas": [
+          "Line the numbers up so ones sit under ones and tens sit under tens.",
+          "Add the ones first. If they make 10 or more, write the leftover one and carry a ten.",
+          "Then add the tens, including anything you carried."
+        ],
+        "example": {
+          "prompt": "27 + 15",
+          "walkthrough": "Ones: 7 + 5 = 12. Write 2 and carry 1 ten. Tens: 2 + 1 + 1 = 4. The sum is 42."
+        }
+      },
+      "questions": [
+        {
+          "id": "math-add-1",
+          "type": "numeric",
+          "prompt": "What is 4 + 5?",
+          "answer": 9,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "4 and 5 make 9."
+        },
+        {
+          "id": "math-add-2",
+          "type": "choice",
+          "prompt": "Which sum equals 14?",
+          "choices": ["5 + 8", "6 + 8", "9 + 4", "7 + 6"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 14,
+          "explanation": "6 + 8 = 14. The other pairs make 13."
+        },
+        {
+          "id": "math-add-3",
+          "type": "numeric",
+          "prompt": "What is 16 + 9?",
+          "answer": 25,
+          "difficulty": 2,
+          "expectedSeconds": 14,
+          "explanation": "16 + 9 = 25. The ones make 15, so you carry a ten."
+        },
+        {
+          "id": "math-add-4",
+          "type": "numeric",
+          "prompt": "What is 23 + 18?",
+          "answer": 41,
+          "difficulty": 3,
+          "expectedSeconds": 18,
+          "explanation": "3 + 8 = 11, write 1 and carry 1. 2 + 1 + 1 = 4, so the sum is 41."
+        },
+        {
+          "id": "math-add-5",
+          "type": "numeric",
+          "prompt": "What is 47 + 36?",
+          "answer": 83,
+          "difficulty": 4,
+          "expectedSeconds": 22,
+          "explanation": "7 + 6 = 13, write 3 and carry 1. 4 + 3 + 1 = 8, so the sum is 83."
+        },
+        {
+          "id": "math-add-6",
+          "type": "numeric",
+          "prompt": "What is 156 + 78?",
+          "answer": 234,
+          "difficulty": 5,
+          "expectedSeconds": 28,
+          "explanation": "6 + 8 = 14, write 4 carry 1. 5 + 7 + 1 = 13, write 3 carry 1. 1 + 1 = 2. The sum is 234."
+        }
+      ]
+    },
+    {
+      "id": "math-sub",
+      "title": "Subtraction",
+      "summary": "Take away, and borrow when a column is too small.",
+      "lesson": {
+        "title": "Subtract and borrow",
+        "ideas": [
+          "Start with the ones. If the top digit is smaller, borrow one ten from the next column.",
+          "A borrowed ten turns into 10 ones, and the column you borrowed from drops by 1.",
+          "Check by adding your answer back to the number you took away."
+        ],
+        "example": {
+          "prompt": "40 − 16",
+          "walkthrough": "Ones: 0 is smaller than 6, so borrow. 10 − 6 = 4. Tens: 3 − 1 = 2. The difference is 24. Check: 24 + 16 = 40."
+        }
+      },
+      "questions": [
+        {
+          "id": "math-sub-1",
+          "type": "numeric",
+          "prompt": "What is 8 − 3?",
+          "answer": 5,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "8 take away 3 leaves 5."
+        },
+        {
+          "id": "math-sub-2",
+          "type": "choice",
+          "prompt": "Which difference equals 8?",
+          "choices": ["14 − 5", "12 − 4", "11 − 2", "9 − 3"],
+          "answer": 1,
+          "difficulty": 2,
+          "expectedSeconds": 14,
+          "explanation": "12 − 4 = 8. 14 − 5 is 9, 11 − 2 is 9, and 9 − 3 is 6."
+        },
+        {
+          "id": "math-sub-3",
+          "type": "numeric",
+          "prompt": "What is 15 − 7?",
+          "answer": 8,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "15 − 7 = 8. You can think of it as 15 − 5 − 2."
+        },
+        {
+          "id": "math-sub-4",
+          "type": "numeric",
+          "prompt": "What is 40 − 16?",
+          "answer": 24,
+          "difficulty": 3,
+          "expectedSeconds": 18,
+          "explanation": "Borrow from the tens: 10 − 6 = 4, then 3 − 1 = 2. The difference is 24."
+        },
+        {
+          "id": "math-sub-5",
+          "type": "numeric",
+          "prompt": "What is 73 − 28?",
+          "answer": 45,
+          "difficulty": 4,
+          "expectedSeconds": 22,
+          "explanation": "Borrow: 13 − 8 = 5, then 6 − 2 = 4. The difference is 45."
+        },
+        {
+          "id": "math-sub-6",
+          "type": "numeric",
+          "prompt": "What is 200 − 65?",
+          "answer": 135,
+          "difficulty": 5,
+          "expectedSeconds": 26,
+          "explanation": "200 − 65 = 135. Check: 135 + 65 = 200."
+        }
+      ]
+    },
+    {
+      "id": "math-mul",
+      "title": "Multiplication",
+      "summary": "Groups of the same size, including the times tables.",
+      "lesson": {
+        "title": "Equal groups",
+        "ideas": [
+          "3 × 4 means three groups of 4, which is 4 + 4 + 4.",
+          "You can swap the factors: 3 × 4 and 4 × 3 are the same product.",
+          "When a factor is 10, the product is the other factor with a zero on the end."
+        ],
+        "example": {
+          "prompt": "6 × 8",
+          "walkthrough": "Six groups of 8. 5 × 8 = 40, and one more 8 makes 48."
+        }
+      },
+      "questions": [
+        {
+          "id": "math-mul-1",
+          "type": "numeric",
+          "prompt": "What is 2 × 6?",
+          "answer": 12,
+          "difficulty": 1,
+          "expectedSeconds": 10,
+          "explanation": "Two groups of 6 make 12."
+        },
+        {
+          "id": "math-mul-2",
+          "type": "choice",
+          "prompt": "Which product equals 20?",
+          "choices": ["3 × 6", "5 × 4", "2 × 8", "4 × 4"],
+          "answer": 1,
+          "difficulty": 1,
+          "expectedSeconds": 12,
+          "explanation": "5 × 4 = 20. The others are 18, 16, and 16."
+        },
+        {
+          "id": "math-mul-3",
+          "type": "numeric",
+          "prompt": "What is 7 × 3?",
+          "answer": 21,
+          "difficulty": 2,
+          "expectedSeconds": 12,
+          "explanation": "7 × 3 = 21."
+        },
+        {
+          "id": "math-mul-4",
+          "type": "numeric",
+          "prompt": "What is 6 × 8?",
+          "answer": 48,
+          "difficulty": 3,
+          "expectedSeconds": 16,
+          "explanation": "6 × 8 = 48."
+        },
+        {
+          "id": "math-mul-5",
+          "type": "numeric",
+          "prompt": "What is 9 × 7?",
+          "answer": 63,
+          "difficulty": 4,
+          "expectedSeconds": 18,
+          "explanation": "9 × 7 = 63. One way: 10 × 7 = 70, then subtract 7."
+        },
+        {
+          "id": "math-mul-6",
+          "type": "numeric",
+          "prompt": "What is 12 × 11?",
+          "answer": 132,
+          "difficulty": 5,
+          "expectedSeconds": 24,
+          "explanation": "12 × 10 = 120, and 12 × 1 = 12. Together that is 132."
+        }
+      ]
+    },
+    {
+      "id": "math-place",
+      "title": "Place value",
+      "summary": "Ones, tens, hundreds, and thousands.",
+      "lesson": {
+        "title": "What a digit is worth",
+        "ideas": [
+          "From the right, the places are ones, tens, hundreds, then thousands.",
+          "The digit tells how many of that place you have. A 5 in the tens place is worth 50.",
+          "To round to the nearest ten, look at the ones. 5 or more rounds up."
+        ],
+        "example": {
+          "prompt": "The number 352",
+          "walkthrough": "The 3 is in the hundreds place, so it is worth 300. The 5 is worth 50. The 2 is worth 2."
+        }
+      },
+      "questions": [
+        {
+          "id": "math-place-1",
+          "type": "choice",
+          "prompt": "In 47, which digit is in the tens place?",
+          "choices": ["7", "4", "47", "70"],
+          "answer": 1,
+          "difficulty": 1,
+          "expectedSeconds": 12,
+          "explanation": "47 has 4 tens and 7 ones, so the tens digit is 4."
+        },
+        {
+          "id": "math-place-2",
+          "type": "numeric",
+          "prompt": "What is the value of the 5 in 352?",
+          "answer": 50,
+          "difficulty": 2,
+          "expectedSeconds": 14,
+          "explanation": "The 5 is in the tens place, so it is worth 50."
+        },
+        {
+          "id": "math-place-3",
+          "type": "numeric",
+          "prompt": "What number is 4 hundreds, 3 tens, and 6 ones?",
+          "answer": 436,
+          "difficulty": 2,
+          "expectedSeconds": 16,
+          "explanation": "400 + 30 + 6 = 436."
+        },
+        {
+          "id": "math-place-4",
+          "type": "choice",
+          "prompt": "Which number is 5 hundreds, 0 tens, and 8 ones?",
+          "choices": ["580", "508", "850", "058"],
+          "answer": 1,
+          "difficulty": 3,
+          "expectedSeconds": 16,
+          "explanation": "5 hundreds and 8 ones, with no tens, is 508."
+        },
+        {
+          "id": "math-place-5",
+          "type": "numeric",
+          "prompt": "What is the value of the 2 in 2,450?",
+          "answer": 2000,
+          "difficulty": 4,
+          "expectedSeconds": 16,
+          "explanation": "The 2 is in the thousands place, so it is worth 2,000."
+        },
+        {
+          "id": "math-place-6",
+          "type": "numeric",
+          "prompt": "Round 76 to the nearest ten.",
+          "answer": 80,
+          "difficulty": 4,
+          "expectedSeconds": 14,
+          "explanation": "The ones digit is 6, which is 5 or more, so 76 rounds up to 80."
+        }
+      ]
+    }
+  ]
+}
