@@ -504,6 +504,17 @@ label.btn { cursor: pointer; }
 .confirm-reset { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .confirm-reset p { flex-basis: 100%; }
 
+.agent-home { display: grid; gap: 14px; }
+.agent-main { display: grid; gap: 14px; }
+@media (min-width: 900px) {
+  .agent-home { grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr); align-items: start; }
+}
+.memory-panel { padding: 18px; display: grid; gap: 10px; }
+.memory-panel h3 { margin-top: 8px; }
+.memory-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.memory-list li { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.memory-list label { display: grid; gap: 4px; flex: 1; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.memory-list label span { text-transform: capitalize; }
 .tutor { display: grid; gap: 14px; }
 .tutor-hero { display: flex; gap: 16px; align-items: center; padding: 22px; }
 .tutor-actions { display: flex; flex-wrap: wrap; gap: 10px; }

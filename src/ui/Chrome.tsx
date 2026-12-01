@@ -15,8 +15,8 @@ export function Topbar() {
           <span>Nimbo</span>
         </Link>
         {snapshot ? (
-          <Link to="/tutor" className="top-link">
-            Tutor
+          <Link to="/learn" className="top-link">
+            Lessons
           </Link>
         ) : null}
       </div>

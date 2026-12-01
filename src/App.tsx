@@ -82,10 +82,11 @@ function Shell() {
           <Routes>
             <Route path="/onboarding" element={<OnboardingGate />} />
             <Route element={<RequireLearner />}>
-              <Route path="/" element={<Dashboard />} />
+              <Route path="/" element={<Tutor />} />
+              <Route path="/learn" element={<Dashboard />} />
               <Route path="/lesson/:subjectId/:skillId" element={<Lesson />} />
               <Route path="/practice/:subjectId/:skillId" element={<Practice />} />
-              <Route path="/tutor" element={<Tutor />} />
+              <Route path="/tutor" element={<Navigate to="/" replace />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

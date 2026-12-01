@@ -96,6 +96,29 @@ export type Snapshot = {
   tutorMessages?: TutorMessage[]
   /** Extra lessons written by the tutor. Validated before they are saved. */
   customSubjects?: unknown[]
+  memory?: MemoryItem[]
+  todos?: AgentTodo[]
+  notes?: AgentNote[]
+}
+
+export type MemoryKind = 'name' | 'interest' | 'goal' | 'style' | 'fact'
+
+export type MemoryItem = {
+  id: string
+  kind: MemoryKind
+  text: string
+}
+
+export type AgentTodo = {
+  id: string
+  text: string
+  done: boolean
+}
+
+export type AgentNote = {
+  id: string
+  text: string
+  at: number
 }
 
 export type TutorLevel = 'starting' | 'growing' | 'steady' | 'strong'

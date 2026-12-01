@@ -155,7 +155,7 @@ The production build emits `sw.js`, which precaches the app shell, fonts, and ic
 
 ## Nimbo AI tutor
 
-The tutor chat is at `/tutor`. It sends the learner profile with each request and stores the updated profile on this device. Set `VITE_TUTOR_URL` to the deployed Worker (see `.env.example`). The placeholder `https://nimbo-tutor.example.workers.dev` is not a live service. If that URL is unreachable, or the browser is offline, lessons still work and the tutor explains that it cannot connect.
+Nimbo AI is the home screen. It chats on any topic, stores facts you share in “What I remember,” and can save to-dos, notes, and practice lessons. Set `VITE_TUTOR_URL` to the Worker (see `.env.example`). The default is `https://nimbo-tutor.elvians.workers.dev`. If that URL is unreachable, or the browser is offline, lessons, notes, and memory still work and the chat says it cannot connect. Lessons stay at `/learn`.
 
 The Worker lives in `worker/`. `worker/wrangler.toml` binds Workers AI as `AI` and does not contain a token. The model is `@cf/meta/llama-3.1-8b-instruct`. Deploy it separately with `npx wrangler deploy` from `worker/`.
 
