@@ -1,5 +1,5 @@
 import { validateSubject } from '../content/validate.ts'
-import type { Attempt, OpenRound, Profile, ReviewCard, SkillModel, Snapshot, TutorMessage, TutorProfile } from '../model.ts'
+import type { AgentNote, AgentTodo, Attempt, MemoryItem, OpenRound, Profile, ReviewCard, SkillModel, Snapshot, TutorMessage, TutorProfile } from '../model.ts'
 import type { KeyValueStore } from './store.ts'
 
 export const SNAPSHOT_KEY = 'nimbo.snapshot.v1'
@@ -110,6 +110,27 @@ function isTutorProfile(value: unknown): value is TutorProfile {
   )
 }
 
+function isMemoryItem(value: unknown): value is MemoryItem {
+  if (!isRecord(value)) return false
+  const kind = value.kind
+  return (
+    typeof value.id === 'string' &&
+    (kind === 'name' || kind === 'interest' || kind === 'goal' || kind === 'style' || kind === 'fact') &&
+    typeof value.text === 'string' &&
+    value.text.length <= 140
+  )
+}
+
+function isTodo(value: unknown): value is AgentTodo {
+  if (!isRecord(value)) return false
+  return typeof value.id === 'string' && typeof value.text === 'string' && value.text.length <= 140 && typeof value.done === 'boolean'
+}
+
+function isNote(value: unknown): value is AgentNote {
+  if (!isRecord(value)) return false
+  return typeof value.id === 'string' && typeof value.text === 'string' && value.text.length <= 240 && typeof value.at === 'number'
+}
+
 function isTutorMessage(value: unknown): value is TutorMessage {
   if (!isRecord(value)) return false
   return (
@@ -156,6 +177,9 @@ export function isSnapshot(value: unknown): value is Snapshot {
     if (!Array.isArray(value.customSubjects) || value.customSubjects.length > 12) return false
     if (value.customSubjects.some((item) => validateSubject(item).length > 0)) return false
   }
+  if (value.memory != null && (!Array.isArray(value.memory) || value.memory.length > 24 || !value.memory.every(isMemoryItem))) return false
+  if (value.todos != null && (!Array.isArray(value.todos) || value.todos.length > 30 || !value.todos.every(isTodo))) return false
+  if (value.notes != null && (!Array.isArray(value.notes) || value.notes.length > 20 || !value.notes.every(isNote))) return false
   return typeof value.updatedAt === 'number'
 }
 

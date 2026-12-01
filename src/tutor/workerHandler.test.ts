@@ -49,15 +49,27 @@ describe('tutor worker', () => {
     expect(blocked.status).toBe(403)
   })
 
-  it('returns the model hint and drops an invalid generated lesson', async () => {
+  it('returns the reply, extracted memory, and drops an invalid lesson', async () => {
     const response = await handleTutorRequest(
-      request({ message: 'What is 7 times 8?', profile: { level: 'starting' } }),
-      { AI: ai('{"reply":"What is 7 times 4? Add another 7.","sessionSummary":"Hinted at 7 times 8.","generated":{"skills":[]}}') },
+      request({ message: 'I want to learn Finnish.', profile: { level: 'starting' }, memory: [] }),
+      {
+        AI: ai(
+          '{"reply":"Finnish is a great goal.","memory":[{"kind":"goal","text":"Learn Finnish"}],"todos":["Practice greetings"],"notes":[],"sessionSummary":"Set a Finnish goal.","generated":{"skills":[]}}',
+        ),
+      },
       { rates: new Map() },
     )
     expect(response.status).toBe(200)
-    const body = (await response.json()) as { reply: string; generated: unknown; generatedError: string }
-    expect(body.reply).toMatch(/7 times 4/)
+    const body = (await response.json()) as {
+      reply: string
+      memory: { text: string }[]
+      todos: string[]
+      generated: unknown
+      generatedError: string
+    }
+    expect(body.reply).toMatch(/Finnish/)
+    expect(body.memory[0]?.text).toBe('Learn Finnish')
+    expect(body.todos).toEqual(['Practice greetings'])
     expect(body.generated).toBeNull()
     expect(body.generatedError).toMatch(/skill/)
   })

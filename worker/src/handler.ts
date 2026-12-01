@@ -20,17 +20,18 @@ export type HandlerDeps = {
   limit?: number
 }
 
-const SYSTEM = `You are Nimbo, a warm tutor for one learner. Their profile is included.
-Rules:
-- Give a hint before the full answer. Ask one short question that moves them forward.
-- Match their level: starting, growing, steady, or strong. Use their weak skills and misconceptions.
-- Return JSON only, with no markdown:
-{"reply":"...","misconceptions":[],"preferences":[],"sessionSummary":"...","generated":null}
-- Set generated to a subject object only when they ask to learn or practise a new topic. Otherwise null.
+const SYSTEM = `You are Nimbo, a friendly general assistant. Reply in the user's language.
+Use the memory and profile included with the request so the reply is personal.
+Help with questions, writing, planning, explaining, and ideas. Do the useful thing directly.
+Return JSON only, with no markdown:
+{"reply":"...","memory":[{"kind":"name|interest|goal|style|fact","text":"..."}],"todos":[],"notes":[],"sessionSummary":"...","generated":null}
+- memory: only new facts the user just shared (name, interests, goals, how they like replies, or other facts). Empty if none.
+- todos: tasks they asked you to track. notes: short notes they asked you to keep. Otherwise empty arrays.
+- generated: a practice subject only when they ask to learn or practise a topic. Otherwise null.
 - A generated subject needs id, title, tagline, blurb, hue, order, and skills.
 - Each skill needs id, title, summary, lesson (title, at least two ideas, example prompt and walkthrough), and at least 4 questions.
 - Each question is type "choice" (choices array and answer index) or "numeric" (numeric answer), difficulty 1-5, expectedSeconds 8-20, and a short explanation.
-- Keep reply under 700 characters.`
+- Keep reply under 900 characters.`
 
 export function originAllowed(origin: string | null): boolean {
   if (!origin) return false
@@ -90,6 +91,20 @@ function asStringList(value: unknown, max: number): string[] {
   return value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0).slice(0, max)
 }
 
+function asMemory(value: unknown): { kind: string; text: string }[] {
+  if (!Array.isArray(value)) return []
+  const items: { kind: string; text: string }[] = []
+  for (const item of value) {
+    if (!item || typeof item !== 'object') continue
+    const record = item as { kind?: unknown; text?: unknown }
+    if (typeof record.text !== 'string' || record.text.trim().length < 2) continue
+    const kind = typeof record.kind === 'string' ? record.kind : 'fact'
+    items.push({ kind, text: record.text.trim().slice(0, 140) })
+    if (items.length >= 6) break
+  }
+  return items
+}
+
 export function validateGeneratedSubject(raw: unknown): string | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return 'generated subject is missing'
   const subject = raw as { skills?: unknown }
@@ -129,7 +144,7 @@ export async function handleTutorRequest(request: Request, env: TutorEnv, deps: 
 
   const raw = await request.text()
   if (raw.length > MAX_BODY_BYTES) return json(allowed, 413, { error: 'That message is too long.' })
-  let body: { message?: unknown; profile?: unknown; history?: unknown }
+  let body: { message?: unknown; profile?: unknown; history?: unknown; memory?: unknown }
   try {
     body = JSON.parse(raw) as typeof body
   } catch {
@@ -148,6 +163,7 @@ export async function handleTutorRequest(request: Request, env: TutorEnv, deps: 
           role: 'user',
           content: JSON.stringify({
             profile: body.profile ?? null,
+            memory: body.memory ?? [],
             history,
             message: body.message,
           }),
@@ -163,8 +179,9 @@ export async function handleTutorRequest(request: Request, env: TutorEnv, deps: 
   try {
     const parsed = extractJson(modelText) as {
       reply?: unknown
-      misconceptions?: unknown
-      preferences?: unknown
+      memory?: unknown
+      todos?: unknown
+      notes?: unknown
       sessionSummary?: unknown
       generated?: unknown
     }
@@ -175,8 +192,9 @@ export async function handleTutorRequest(request: Request, env: TutorEnv, deps: 
     const generatedError = generated == null ? null : validateGeneratedSubject(generated)
     return json(allowed, 200, {
       reply: parsed.reply.slice(0, 1200),
-      misconceptions: asStringList(parsed.misconceptions, 4),
-      preferences: asStringList(parsed.preferences, 4),
+      memory: asMemory(parsed.memory),
+      todos: asStringList(parsed.todos, 6),
+      notes: asStringList(parsed.notes, 4),
       sessionSummary: typeof parsed.sessionSummary === 'string' ? parsed.sessionSummary.slice(0, 240) : '',
       generated: generatedError ? null : generated,
       generatedError,
