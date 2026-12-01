@@ -21,16 +21,9 @@ npm run preview
 
 ## Publish
 
-GitHub Pages can host the production build for free. The workflow in `.github/workflows/pages.yml` builds `dist` and publishes it. The site has to be served from the domain root, because the service worker and manifest use root paths. Name the public repository `repentjnr21-sudo.github.io`. The address is then `https://repentjnr21-sudo.github.io/`.
+GitHub Pages hosts the production build. The workflow in `.github/workflows/pages.yml` builds `dist` and publishes it. The public repository is [elvians5454-a11y.github.io](https://github.com/elvians5454-a11y/elvians5454-a11y.github.io), so the site is the domain root, [https://elvians5454-a11y.github.io/](https://elvians5454-a11y.github.io/). The service worker is registered at `/sw.js`, and the manifest `start_url` and `scope` are `/`. Vite’s base stays `/`.
 
-Publishing needs a signed-in GitHub account. From a checkout of this project, as `repentjnr21-sudo`:
-
-```bash
-gh auth login
-gh repo create repentjnr21-sudo.github.io --public --source=. --remote=pages --push
-```
-
-Then on GitHub: Settings → Pages → Build and deployment → Source: GitHub Actions. The workflow runs on that push. When it is green, open `https://repentjnr21-sudo.github.io/`. Do not add a README when creating the repository, or the first push can be rejected.
+On GitHub: Settings → Pages → Build and deployment → Source: GitHub Actions. Pushing `main` runs the workflow. A copy of `index.html` is written to `404.html` so a refresh on a client route still loads the app.
 
 ## What the first version does
 
